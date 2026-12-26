@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi niña pechocha 💗</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 50% 45%,#31105a 0%,#100b2d 48%,#070719 100%);color:#fff;font-family:Georgia,serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 20%,#ff4fa833,transparent 30%),radial-gradient(circle at 80% 75%,#9b4dff33,transparent 35%);animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{to{filter:hue-rotate(45deg);opacity:.6}}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:relative;text-align:center;padding:30px 14px 5px;z-index:2}
+h1{font-size:clamp(27px,7vw,48px);margin:8px 0;color:#ffd5f0;text-shadow:0 0 12px #ff4da6,0 0 28px #d02c9b}
+.subtitle{color:#f8c8eb;font-size:15px}
+main{position:relative;z-index:2;max-width:850px;margin:auto;padding:12px 18px 60px;text-align:center}
+.galaxy{height:min(72vw,470px);min-height:290px;position:relative;margin:18px auto 20px;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at center,#4c1a70aa 0%,#17102f99 45%,#080817aa 100%);box-shadow:0 0 35px #a52bba55,inset 0 0 40px #e94aa733}
+.galaxy:before{content:"";position:absolute;width:90%;height:45%;left:5%;top:30%;border-radius:50%;background:conic-gradient(from 0deg,transparent,#f9c6ff55,transparent,#a35cff77,transparent);filter:blur(19px);animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.heart{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:clamp(100px,28vw,190px);color:#ffb6e5;text-shadow:0 0 9px white,0 0 24px #ff42ba,0 0 55px #c44bff;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.13);filter:brightness(1.3)}}
+.center-note{position:absolute;left:50%;top:50%;transform:translate(-50%,75px);font-size:clamp(17px,4vw,23px);font-weight:bold;text-shadow:0 0 12px #ff67c9;white-space:nowrap}
+.float{position:absolute;color:#ffe4f5;text-shadow:0 0 10px #ff6ec7;font-size:clamp(12px,3vw,16px);animation:drift 5s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(-18px) rotate(3deg)}}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+button{border:1px solid #ffb1df;background:linear-gradient(135deg,#ff4fa6,#9b48d7);color:white;border-radius:25px;padding:12px 18px;font-size:15px;box-shadow:0 0 17px #e83eaa55;cursor:pointer}
+button:active{transform:scale(.96)}
+.card{max-width:620px;margin:18px auto;padding:22px 20px;border:1px solid #e9a4e855;border-radius:20px;background:#24143abf;box-shadow:0 0 25px #b64cba22}
+.card h2{color:#ffc8e8;margin:0 0 12px}.message{font-size:18px;line-height:1.65;color:#fff0fa;min-height:82px}
+.small{font-size:13px;color:#dcb9dc}
+.hearts{position:fixed;bottom:-30px;animation:rise linear forwards;z-index:1;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+footer{color:#d9b6df;font-size:13px;padding:18px}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<header>
+  <div class="subtitle">Un rinconcito hecho con muchísimo cariño</div>
+  <h1>Para mi niña pechocha 💗</h1>
+  <div class="subtitle">Porque usted merece un universo lleno de cosas bonitas ✨</div>
+</header>
+<main>
+  <section class="galaxy" aria-label="Galaxia animada de amor">
+    <span class="float" style="left:8%;top:20%">Mi niña hermosa</span>
+    <span class="float" style="right:8%;top:24%;animation-delay:1s">Mi niña preciosa</span>
+    <span class="float" style="left:12%;bottom:20%;animation-delay:2s">Mi chiquita linda</span>
+    <span class="float" style="right:10%;bottom:18%;animation-delay:1.5s">Mi niña especial</span>
+    <div class="heart">♡</div>
+    <div class="center-note">La quiero muchísimo 💞</div>
+  </section>
+  <div class="controls">
+    <button onclick="newMessage()">💌 Abrir un mensajito</button>
+    <button onclick="burst()">✨ Llenar de estrellitas</button>
+    <button onclick="showSecret()">💗 Un detallito más</button>
+  </div>
+  <section class="card">
+    <h2>Unas palabritas para usted 🌷</h2>
+    <div class="message" id="message">Mi niña pechocha, si pudiera regalarle algo, le regalaría la oportunidad de mirarse por un instante con mis ojos, para que descubra lo hermosa y especial que es. 💗</div>
+    <div class="small" id="counter">Mensajito 1</div>
+  </section>
+  <section class="card" id="secret" style="display:none">
+    <h2>Mi deseo para usted 🌙</h2>
+    <div class="message">Que nunca le falten motivos para sonreír, que Dios cuide cada uno de sus pasos y que siempre recuerde lo valiosa que es. Usted merece días llenos de paz, cariño y felicidad. 💕</div>
+  </section>
+  <footer>Hecho con cariño, especialmente para mi niña pechocha 💗</footer>
+</main>
+<script>
+const c=document.getElementById('stars'),ctx=c.getContext('2d');let stars=[];
+function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:150},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.7+.3,a:Math.random(),v:Math.random()*.018+.004}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.a+=s.v;if(s.a>1||s.a<0)s.v*=-1;ctx.globalAlpha=Math.max(.15,s.a);ctx.fillStyle='#fff4ff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();
+const messages=[
+"Mi niña pechocha, usted tiene una forma muy bonita de hacer especiales hasta los días más sencillos. Nunca deje de ser esa personita tan única. 💗",
+"Si las estrellas pudieran escribir, estoy seguro de que pasarían la noche entera contando lo mucho que brilla usted. ✨",
+"Me encanta recordarle que es hermosa, preciosa, chula y guapa. Y no solamente por fuera: también por esa manera tan suya de ser. 🌷",
+"Quisiera que cada vez que tenga un día difícil encuentre una razón para sonreír. Y que nunca dude de lo mucho que vale. 🥹",
+"Entre tantas cosas bonitas que existen en este mundo, usted sigue siendo una de mis favoritas. Mi niña linda. 💞",
+"Que Dios me la cuide, la guarde y la proteja siempre. Que nunca le falten salud, tranquilidad y motivos para estar feliz. 🙏",
+"Si pudiera guardar un instante bonito en una cajita, guardaría cada momento en el que la veo sonreír. 🌙",
+"No necesita ser perfecta para ser maravillosa. Así como es, con sus ocurrencias, su carácter y su forma de ser, es alguien muy especial. 💗",
+"Le mando un montón de cariño en forma de estrellitas, para que esta pequeña galaxia le recuerde que merece cosas preciosas. ⭐"
+];let index=0;
+function newMessage(){index=(index+1)%messages.length;document.getElementById('message').textContent=messages[index];document.getElementById('counter').textContent='Mensajito '+(index+1)+' de '+messages.length;heartRain(12)}
+function showSecret(){let s=document.getElementById('secret');s.style.display=s.style.display==='none'?'block':'none';if(s.style.display==='block')s.scrollIntoView({behavior:'smooth',block:'center'})}
+function heartRain(n=25){for(let i=0;i<n;i++){let e=document.createElement('div');e.className='hearts';e.textContent=['💗','💕','✨','💖'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*22)+'px';e.style.animationDuration=(4+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),9500)}}
+function burst(){heartRain(65)}
+setInterval(()=>heartRain(2),2200);
+</script>
+</body>
+</html>
